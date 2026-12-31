@@ -3,29 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prince Kumar</title>
-<meta name="description" content="The personal website of Prince Kumar.">
+<title>Prince Kumar · Hotel management student</title>
+<meta name="description" content="Prince Kumar is a hotel management (BHMCT) student at Chandigarh Group of Colleges, Landran, Punjab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Geist:wght@400;500;600&display=swap">
 <style>
-  :root { --bg: #f3f5ef; --ink: #17231c; --soft: #56645b; --accent: #d9481c; --line: #c9d1c5; color-scheme: light; }
+  :root { --bg: #f6f6f0; --card: #fff; --ink: #17231c; --soft: #56645b; --link: #1c6242; --line: #d7ddd2; --tag: #dfeee4;
+    --hero: #163d2b; --gold: #f2bd68; color-scheme: light; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #121a15; --ink: #edf2ea; --soft: #a0aea4; --accent: #ff7a4d; --line: #2e3b33; color-scheme: dark; }
+    :root { --bg: #111814; --card: #1a241e; --ink: #edf2ea; --soft: #a7b4ab; --link: #8fd3ae; --line: #2e3b33; --tag: #21402f;
+      --hero: #12301f; color-scheme: dark; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
-    padding: clamp(24px, 6vw, 72px); background: var(--bg); color: var(--ink);
-    font: 18px/1.6 "Segoe UI", system-ui, sans-serif; }
-  h1 { margin: 0; font-size: clamp(3.5rem, 17vw, 12rem); line-height: .9; letter-spacing: -.05em; font-weight: 800; }
-  h1 span { display: block; }
-  h1 span:last-child { color: var(--accent); }
-  p { max-width: 34ch; margin: 2rem 0 0; font-size: 1.25rem; color: var(--soft); }
-  footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Geist, "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, .brand { font-family: Fraunces, Georgia, serif; font-weight: 500; line-height: 1.15; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: var(--link); text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { font-size: 1.2rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav { display: flex; gap: clamp(14px, 3vw, 28px); }
+  nav a { color: var(--ink); text-decoration: none; padding: 10px 0; }
+  nav a:hover { text-decoration: underline; }
+
+  .hero { background: var(--hero); color: #fff; padding: clamp(48px, 8vw, 88px) 0; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 360px; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.25rem); }
+  h1 span { display: block; color: var(--gold); }
+  .hero p { margin-top: 24px; max-width: 46ch; font-size: 1.125rem; color: #dce8e0; }
+  .hero img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .button { padding: 11px 22px; border: 1px solid #ffffff80; border-radius: 99px; color: #fff; font-weight: 600; text-decoration: none; }
+  .button:hover { background: #ffffff1f; }
+  .button.main { background: var(--gold); border-color: var(--gold); color: #17231c; }
+  .button.main:hover { background: #f8cf8b; }
+
+  section { padding: clamp(48px, 7vw, 80px) 0 0; }
+  h2 { font-size: 2rem; margin-bottom: 24px; }
+  h3 { font-size: 1.25rem; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .date { justify-self: start; align-self: start; padding: 3px 12px; border-radius: 99px; background: var(--tag); color: var(--link); font-size: .9rem; font-weight: 500; }
+  .place { color: var(--link); font-weight: 600; margin: 4px 0 8px; }
+  .soft { color: var(--soft); max-width: 65ch; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .card p { margin: 8px 0 14px; }
+
+  .contact { background: var(--hero); color: #fff; margin-top: clamp(56px, 8vw, 96px); padding: clamp(40px, 6vw, 64px) 0; }
+  .contact h2 { margin-bottom: 8px; }
+  .contact p { color: #dce8e0; }
+  footer { padding: 24px 0; color: var(--soft); font-size: .95rem; }
+
+  @media (max-width: 800px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero img { max-width: 340px; }
+    .row { grid-template-columns: 1fr; gap: 12px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 460px) { nav a[href="#profiles"] { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <main>
-    <h1><span>Prince</span><span>Kumar</span></h1>
-    <p>Hello, and welcome to my website. More about me and my work is coming here soon.</p>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">Prince Kumar</a>
+      <nav aria-label="Main">
+        <a href="#education">Education</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Prince Kumar <span>studies hotel management.</span></h1>
+          <p>I’m a BHMCT student at Chandigarh Group of Colleges, Landran. I’m based in Anandpur Sahib, Punjab.</p>
+          <div class="buttons">
+            <a class="button main" href="mailto:princekumarb28@gmail.com">Email me</a>
+            <a class="button" href="https://www.linkedin.com/in/prince-kumar-3a5a48459">LinkedIn</a>
+          </div>
+        </div>
+        <img src="photo.jpg" width="800" height="840" alt="Portrait of Prince Kumar">
+      </div>
+    </div>
+
+    <section id="education">
+      <div class="wrap">
+        <h2>Education</h2>
+        <div class="row">
+          <span class="date">2025 to present</span>
+          <div>
+            <h3>Bachelor of Hotel Management and Catering Technology</h3>
+            <p class="place">Chandigarh Group of Colleges, Landran, Punjab</p>
+          </div>
+        </div>
+        <div class="row">
+          <span class="date">September 2022</span>
+          <div>
+            <h3>National Guidance Festival 2022</h3>
+            <p class="place">CBSE and Lifology Foundation</p>
+            <p class="soft">Certificate of participation in a national career guidance programme for school students.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profiles">
+      <div class="wrap">
+        <h2>Find me online</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>LinkedIn</h3>
+            <p class="soft">My studies and professional profile.</p>
+            <a href="https://www.linkedin.com/in/prince-kumar-3a5a48459">Open my LinkedIn</a>
+          </div>
+          <div class="card">
+            <h3>GitHub</h3>
+            <p class="soft">The code for this website.</p>
+            <a href="https://github.com/princekumarb28-beep">Open my GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact" id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p>Email is the best way to reach me.</p>
+        <div class="buttons"><a class="button main" href="mailto:princekumarb28@gmail.com">princekumarb28@gmail.com</a></div>
+      </div>
+    </div>
   </main>
-  <footer>© 2026 Prince Kumar</footer>
+
+  <footer><div class="wrap">© 2026 Prince Kumar</div></footer>
 </body>
 </html>
