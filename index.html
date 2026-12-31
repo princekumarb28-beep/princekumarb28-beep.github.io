@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prince Kumar</title>
+<meta name="description" content="The personal website of Prince Kumar.">
+<style>
+  :root { --bg: #f3f5ef; --ink: #17231c; --soft: #56645b; --accent: #d9481c; --line: #c9d1c5; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121a15; --ink: #edf2ea; --soft: #a0aea4; --accent: #ff7a4d; --line: #2e3b33; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(24px, 6vw, 72px); background: var(--bg); color: var(--ink);
+    font: 18px/1.6 "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0; font-size: clamp(3.5rem, 17vw, 12rem); line-height: .9; letter-spacing: -.05em; font-weight: 800; }
+  h1 span { display: block; }
+  h1 span:last-child { color: var(--accent); }
+  p { max-width: 34ch; margin: 2rem 0 0; font-size: 1.25rem; color: var(--soft); }
+  footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .95rem; }
+</style>
+</head>
+<body>
+  <main>
+    <h1><span>Prince</span><span>Kumar</span></h1>
+    <p>Hello, and welcome to my website. More about me and my work is coming here soon.</p>
+  </main>
+  <footer>© 2026 Prince Kumar</footer>
+</body>
+</html>
